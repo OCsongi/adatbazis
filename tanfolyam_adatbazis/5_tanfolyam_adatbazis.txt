@@ -1,0 +1,5 @@
+INSERT INTO resztvevo (tajszam, nev, lakcim) VALUES ('123456789', 'Nagy Péter', 'Miskolc, Fő utca 1.');
+
+DELETE FROM tanfolyam WHERE ar < 10000;
+
+UPDATE tanfolyam SET ar = ar * 1.2 WHERE tipus = 'Nyelv';
