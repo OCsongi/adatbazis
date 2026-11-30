@@ -1,0 +1,19 @@
+1. elektronika kategorias termekek listazasa: 
+SELECT t.nev AS termek_nev,
+       t.egysegar,
+       t.keszlet_db,
+       k.megnevezes AS kategoria
+FROM termek t
+JOIN kategoria k ON t.kategoria_id = k.kategoria_id
+WHERE k.megnevezes = 'Elektronika'
+ORDER BY t.egysegar ASC;
+
+2. rendelesek vegosszege vevokent
+SELECT f.nev AS vevo_nev,
+       r.rendeles_id,
+       SUM(rt.mennyiseg * rt.egysegar_rogzitett) AS vegosszeg
+FROM rendeles r
+JOIN felhasznalo f ON r.felhasznalo_id = f.felhasznalo_id
+JOIN rendeles_tetel rt ON r.rendeles_id = rt.rendeles_id
+GROUP BY f.nev, r.rendeles_id
+ORDER BY vegosszeg DESC;
